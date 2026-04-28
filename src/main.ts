@@ -19,7 +19,6 @@ async function bootstrap() {
   app.useGlobalFilters(new GlobalExceptionFilter());
   app.useGlobalPipes(new AppValidationPipe());
 
-
   app.useGlobalInterceptors(
     new ClassSerializerInterceptor(app.get(Reflector)), //// this code is for global serializer and validation
     new ResponseInterceptor(),

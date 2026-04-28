@@ -27,7 +27,16 @@ export default class Miscellaneous {
   }
 
   static convertDateToUTC(date: Date): Date {
-    return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes(), date.getSeconds()));
+    return new Date(
+      Date.UTC(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate(),
+        date.getHours(),
+        date.getMinutes(),
+        date.getSeconds(),
+      ),
+    );
   }
 
   static sanitize(str: string): string {
@@ -35,6 +44,8 @@ export default class Miscellaneous {
   }
 
   static generateSuffix(length = 4): string {
-    return crypto.randomInt(Math.pow(10, length - 1), Math.pow(10, length)).toString();
+    return crypto
+      .randomInt(Math.pow(10, length - 1), Math.pow(10, length))
+      .toString();
   }
 }

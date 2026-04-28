@@ -1,13 +1,9 @@
-import { Global, Module } from "@nestjs/common";
-import { AppConfig } from "./app.config";
+import { Global, Module } from '@nestjs/common';
+import { AppConfig } from './app.config';
 
 @Global()
 @Module({
-    providers: [
-        AppConfig
-    ],
-    exports: [
-        AppConfig
-    ],
+  providers: [AppConfig],
+  exports: [AppConfig],
 })
-export class AppConfigModule { }
+export class AppConfigModule {}

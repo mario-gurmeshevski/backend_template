@@ -3,14 +3,14 @@ import { uniqueFilename } from './filename.util';
 import { imageFileFilter } from './file-filter.util';
 
 export const multerConfig = {
-    storage: diskStorage({
-        destination: 'public/uploads',
-        filename: uniqueFilename,
-    }),
+  storage: diskStorage({
+    destination: 'public/uploads',
+    filename: uniqueFilename,
+  }),
 
-    fileFilter: imageFileFilter,
+  fileFilter: imageFileFilter,
 
-    limits: {
-        fileSize: 50 * 1024 * 1024  // 50MB limit
-    }
+  limits: {
+    fileSize: 50 * 1024 * 1024, // 50MB limit
+  },
 };

@@ -1,14 +1,14 @@
-import { Expose } from "class-transformer";
-import { UserResponseDto } from "src/core/user/dto/user-response.dto";
+import { Expose } from 'class-transformer';
+import { UserResponseDto } from 'src/core/user/dto/user-response.dto';
 
 export class LoginResponseDto {
-    @Expose()
-    user: UserResponseDto;
+  @Expose()
+  user: UserResponseDto;
 
-    @Expose()
-    accessToken: string;
+  @Expose()
+  accessToken: string;
 
-    constructor(partial: Partial<LoginResponseDto>) {
-        Object.assign(this, partial);
-    }
+  constructor(partial: Partial<LoginResponseDto>) {
+    Object.assign(this, partial);
+  }
 }

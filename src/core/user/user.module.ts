@@ -8,8 +8,15 @@ import { UserPasswordHistoryRepository } from './domain/repositories/user-passwo
 import { RoleRepository } from './domain/repositories/role.repository';
 
 @Module({
-    controllers: [UserController],
-    providers: [UserService, UserRepository, UserTokenRepository, UserSessionRepository, UserPasswordHistoryRepository, RoleRepository],
-    exports: [UserService],
+  controllers: [UserController],
+  providers: [
+    UserService,
+    UserRepository,
+    UserTokenRepository,
+    UserSessionRepository,
+    UserPasswordHistoryRepository,
+    RoleRepository,
+  ],
+  exports: [UserService],
 })
-export class UserModule { }
+export class UserModule {}

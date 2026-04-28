@@ -20,7 +20,10 @@ export default class PasswordUtils {
    * @param hashedPassword - The hashed password to compare against.
    * @returns A promise that resolves to `true` if the passwords match, or `false` otherwise.
    */
-  static async comparePassword(plainTextPassword: string, hashedPassword: string): Promise<boolean> {
+  static async comparePassword(
+    plainTextPassword: string,
+    hashedPassword: string,
+  ): Promise<boolean> {
     return bcrypt.compare(plainTextPassword, hashedPassword);
   }
 
@@ -38,7 +41,13 @@ export default class PasswordUtils {
     const hasSpecialChars = /[!@#$%^&*(),.?":{}|<>]/.test(password);
     const isLongEnough = password.length >= 8;
 
-    return hasUpperCase && hasLowerCase && hasNumbers && hasSpecialChars && isLongEnough;
+    return (
+      hasUpperCase &&
+      hasLowerCase &&
+      hasNumbers &&
+      hasSpecialChars &&
+      isLongEnough
+    );
   }
 
   /**

@@ -8,4 +8,4 @@ import { CountryRepository } from './domain/repositories/country.repository';
   providers: [CountryService, CountryRepository],
   exports: [CountryService],
 })
-export class CountryModule { }
+export class CountryModule {}

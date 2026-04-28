@@ -5,33 +5,32 @@ import { NotFoundAppException } from 'src/common/exceptions/not-found-error';
 
 @Controller('countries')
 export class CountryController {
+  constructor(private readonly countryService: CountryService) {}
 
-    constructor(
-        private readonly countryService: CountryService
-    ) { }
+  @Get()
+  async findAll(): Promise<CountryResponseDto[] | null> {
+    const countries = await this.countryService.findAll();
+    return countries;
+  }
 
-    @Get()
-    async findAll(): Promise<CountryResponseDto[] | null> {
-        const countries = await this.countryService.findAll();
-        return countries;
+  @Get('code-iso3/:codeIso3')
+  async findByCodeIso3(
+    @Param('codeIso3') codeIso3: string,
+  ): Promise<CountryResponseDto | null> {
+    const country = await this.countryService.findByCodeIso3(codeIso3);
+
+    if (!country) {
+      throw new NotFoundAppException('Country not found', 'COUNTRY_NOT_FOUND');
     }
 
-    @Get('code-iso3/:codeIso3')
-    async findByCodeIso3(@Param('codeIso3') codeIso3: string): Promise<CountryResponseDto | null> {
+    return country;
+  }
 
-        const country = await this.countryService.findByCodeIso3(codeIso3);
-
-        if (!country) {
-            throw new NotFoundAppException('Country not found', 'COUNTRY_NOT_FOUND');
-        }
-
-        return country;
-    }
-
-    @Get('code/:code')
-    async findByCode(@Param('code') code: string): Promise<CountryResponseDto | null> {
-        const country = await this.countryService.findByCode(code);
-        return country;
-    }
-
+  @Get('code/:code')
+  async findByCode(
+    @Param('code') code: string,
+  ): Promise<CountryResponseDto | null> {
+    const country = await this.countryService.findByCode(code);
+    return country;
+  }
 }

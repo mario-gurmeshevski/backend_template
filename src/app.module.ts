@@ -13,27 +13,24 @@ import { ClientDetailsMiddleware } from './common/middlewares/client-details.mid
 import { CountryModule } from './country/country.module';
 
 @Module({
-  imports: [ConfigModule.forRoot({
-    isGlobal: true,
-    ignoreEnvFile: process.env.NODE_ENV === 'production',
-    envFilePath: [
-      '.env.local',
-      `.env.${process.env.NODE_ENV}`,
-      '.env',
-    ],
-    validationSchema: Joi.object({
-      NODE_ENV: Joi.string().valid('development', 'production').required(),
-      PORT: Joi.number().default(3001),
-      DATABASE_URL: Joi.string().required(),
-    })
-  }),
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      ignoreEnvFile: process.env.NODE_ENV === 'production',
+      envFilePath: ['.env.local', `.env.${process.env.NODE_ENV}`, '.env'],
+      validationSchema: Joi.object({
+        NODE_ENV: Joi.string().valid('development', 'production').required(),
+        PORT: Joi.number().default(3001),
+        DATABASE_URL: Joi.string().required(),
+      }),
+    }),
     AppConfigModule,
     DatabaseModule,
     HealthModule,
     AzureStorageModule,
     CoreModule,
-  MulterModule.register(multerConfig),
-  CountryModule,
+    MulterModule.register(multerConfig),
+    CountryModule,
   ],
   controllers: [],
   providers: [],
@@ -43,11 +40,7 @@ export class AppModule implements NestModule {
     consumer.apply(ClientDetailsMiddleware).forRoutes('/api/*path');
     consumer
       .apply(ClientIdMiddleware)
-      .exclude(
-        'health/check',
-        'auth/login',
-        'auth/register',
-      )
+      .exclude('health/check', 'auth/login', 'auth/register')
       .forRoutes('/api/*path');
   }
 }
