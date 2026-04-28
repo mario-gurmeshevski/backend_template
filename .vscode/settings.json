@@ -1,0 +1,9 @@
+{
+  "rest-client.environmentVariables": {
+    "$shared": {
+      "baseUrl": "http://localhost:3001/api",
+      "clientId": "fjhgsdf347d4558374sdjfhlgfggshfwerm4325094563asfgfdfasdf",
+      "accessToken": ""
+    }
+  }
+}
